@@ -1,0 +1,110 @@
+
+#include <stdio.h>
+
+int main()
+{
+    char site[50][30];
+    char username[50][30];
+    char password[50][30];
+    char searchSite[30];
+    int choice, count = 0;
+    int i, j, found;
+
+    while (1)
+    {
+        printf("\n===== SIMPLE PASSWORD VAULT =====\n");
+        printf("1. Add entry\n");
+        printf("2. View all entry\n");
+        printf("3. Search entry\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (count < 50)
+                {
+                    printf("Enter site name: ");
+                    scanf("%29s", site[count]);
+
+                    printf("Enter Username: ");
+                    scanf("%29s", username[count]);
+
+                    printf("Enter Password: ");
+                    scanf("%29s", password[count]);
+
+                    count++;
+                    printf("\nEntry added successfully\n");
+                }
+                else
+                {
+                    printf("\nVault is full\n");
+                }
+                break;
+
+            case 2:
+                if (count == 0)
+                {
+                    printf("\nNo entries available\n");
+                }
+                else
+                {
+                    printf("\n===== SAVED ENTRIES =====\n");
+
+                    for (i = 0; i < count; i++)
+                    {
+                        printf("\nEntry %d\n", i + 1);
+                        printf("Site Name : %3s\n", site[i]);
+                        printf("Username : %3s\n", username[i]);
+                        printf("Password : %3s\n", password[i]);
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter site name to search: ");
+                scanf("%29s", searchSite);
+
+                found = 0;
+
+                for (i = 0; i < count; i++)
+                {
+                    j = 0;
+
+                    while (site[i][j] == searchSite[j] &&
+                           site[i][j] != '\0')
+                    {
+                        j++;
+                    }
+
+                    if (site[i][j] == '\0' &&
+                        searchSite[j] == '\0')
+                    {
+                        printf("\nEntry found\n");
+                        printf("Site Name : %s\n", site[i]);
+                        printf("Username : %s\n", username[i]);
+                        printf("Password : %s\n", password[i]);
+
+                        found = 1;
+                    }
+                }
+
+                if (found == 0)
+                {
+                    printf("\nEntry not found\n");
+                }
+                break;
+
+            case 4:
+                printf("\nThank you for using Password Vault!\n");
+                return 0;
+
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+
